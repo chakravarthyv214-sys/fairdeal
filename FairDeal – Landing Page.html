@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FairDeal – Your Invention Deserves a Fair Deal</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f9f9ff;--s1:#f0f3ff;--s2:#e7eeff;--s3:#dee9ff;--s4:#d8e3fa;--s5:#eef4fe;--card:#fff;--navy:#001632;--navy2:#142b4a;--h:#001632;--blue:#0e52cf;--teal:#1ea488;--tdk:#003127;--mint:#82f7d8;--txt:#44474e;--ink:#111c2c;--mut:#7d93b7;--hdr:rgba(249,249,255,.8);--ph:#9ca3af;--sh:0 1px 1px rgba(0,0,0,.05);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1220;--s1:#121b2e;--s2:#17233b;--s3:#1d2c4a;--s4:#27385a;--s5:#101a2c;--card:#162036;--h:#ebf1ff;--txt:#a9b4c7;--ink:#dbe4f5;--hdr:rgba(11,18,32,.8);--ph:#6b7690}}
+:root[data-theme=dark]{--bg:#0b1220;--s1:#121b2e;--s2:#17233b;--s3:#1d2c4a;--s4:#27385a;--s5:#101a2c;--card:#162036;--h:#ebf1ff;--txt:#a9b4c7;--ink:#dbe4f5;--hdr:rgba(11,18,32,.8);--ph:#6b7690}
+html{height:100%;scroll-padding-top:calc(80px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:400 16px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p{margin:0}a{color:inherit;text-decoration:none}
+.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.m{font-family:Manrope,Inter,sans-serif}
+.w{max-width:1280px;margin:0 auto;padding:0 32px}
+section{padding:96px 0;position:relative;overflow:hidden}
+.eb{font:700 11px/16px Inter;letter-spacing:1.1px;text-transform:uppercase;color:var(--blue)}
+h2{font:700 40px/50px Manrope;letter-spacing:-1px;color:var(--h)}
+.sub{font-size:18px;line-height:28px;padding-top:2px}
+.hd{display:flex;flex-direction:column;gap:6px;max-width:672px;padding-top:6px;margin-bottom:40px}
+.hd.c{align-items:center;text-align:center;margin-inline:auto}.hd.c.w8{max-width:768px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:16px 24px;border-radius:8px;font:600 16px/24px Manrope;letter-spacing:-.08px;background:var(--blue);color:#fff;cursor:pointer;border:0}
+.btn.sec{background:var(--s4);color:var(--navy)}
+.card{background:var(--card);border-radius:12px;box-shadow:var(--sh);padding:24px}
+.chip{display:inline-flex;align-items:center;border-radius:4px;padding:4px 10px;font:700 11px/16px Inter;letter-spacing:.33px;background:var(--s2);color:var(--h)}
+.g{display:grid;gap:24px}
+/* header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--hdr);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 1px 8px rgba(0,0,0,.04)}
+header .w{height:80px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:8px;font:600 20px/28px Manrope;letter-spacing:-.5px;color:var(--h)}
+.logo b{width:32px;height:32px;border-radius:8px;background:var(--blue);display:grid;place-items:center;color:#fff}
+nav{display:flex;gap:24px;font:600 13px/18px Inter;letter-spacing:.13px}nav a:first-child{font-size:16px;line-height:24px;color:var(--blue)}
+.act{display:flex;align-items:center;gap:16px;font:600 13px/18px Inter;letter-spacing:.13px}
+.act .btn{padding:8px 16px;font:600 13px/18px Inter;letter-spacing:.13px;box-shadow:0 2px 8px -2px rgba(20,43,74,.05)}
+.av{width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center}
+/* hero */
+.hero .glow{position:absolute;left:30%;right:25%;top:0;height:576px;border-radius:50%;background:rgba(219,225,255,.3);filter:blur(128px)}
+.hero .glow2{position:absolute;left:40px;bottom:-80px;width:448px;height:448px;border-radius:50%;background:rgba(231,238,255,.6);filter:blur(96px)}
+.hero .w{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.hero .l{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--s3);color:var(--h);padding:6px 12px;border-radius:99px;font:600 11px/16px Inter;letter-spacing:.55px;text-transform:uppercase}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--teal);display:inline-block;flex:none}
+h1{font:800 56px/68px Manrope;letter-spacing:-1.68px;color:var(--h);padding-top:12px}h1 em{font-style:normal;color:var(--blue)}
+.hero .lead{font-size:18px;line-height:29.25px;max-width:576px}
+.ctas{display:flex;flex-wrap:wrap;gap:16px;padding-top:4px}
+.ctas .btn:first-child{box-shadow:0 10px 24px -4px rgba(14,82,207,.3)}
+.trust{display:flex;gap:8px;width:100%;padding-top:24px}
+.trust div{flex:1;display:flex;gap:8px;align-items:center;font:500 13px/18px Inter;letter-spacing:.13px;padding:8px 0}
+.trust .i{font-size:20px;color:var(--blue)}
+.dash{position:relative;background:var(--card);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:16px;box-shadow:0 20px 50px -10px rgba(20,43,74,.12)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;gap:8px;flex-wrap:wrap}
+.dh>div{display:flex;align-items:center;gap:8px}
+.tag{background:var(--s2);padding:2px 8px;border-radius:4px;font:600 11px/16.5px Inter}
+.ok{display:inline-flex;align-items:center;gap:6px;background:var(--tdk);color:var(--mint);padding:4px 10px;border-radius:99px;font:600 11px/16px Inter;letter-spacing:.33px}
+.ok .dot{width:6px}
+.mx{display:flex;gap:4px}
+.mx>div{flex:1;background:var(--s1);border-radius:8px;padding:12px;position:relative;overflow:hidden;min-width:0;display:flex;flex-direction:column;justify-content:space-between}
+.mx>div.hl{background:var(--s3)}
+.mx small{display:block;font:700 11px/16px Inter;letter-spacing:.275px;text-transform:uppercase}
+.mx strong{display:block;font:700 16px/24px Manrope;letter-spacing:-.08px;color:var(--h);padding-top:4px}
+.mx span{font:600 11px/16px Inter;letter-spacing:.33px;display:block}
+.mx .t{padding-top:12px}.mx .t i{display:block;font:400 11px/16.5px Inter;margin-top:12px}.mx .t b{font:700 16px/24px Manrope;letter-spacing:-.08px;color:var(--blue)}
+.hyb{background:var(--blue);color:#fff;border-radius:4px;padding:2px 6px;font:700 9px/13.5px Inter;letter-spacing:.45px}
+.chart{background:var(--s1);border-radius:8px;padding:14px;font:600 11px/16px Inter;letter-spacing:.33px}
+.chart .r{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.chart .r span:last-child,.chart .x span{font-weight:400}
+.chart svg{display:block;width:100%;height:120px;margin-top:8px}
+.chart .x{display:flex;justify-content:space-between;padding:4px 4px 0}
+.bar{display:flex;height:12px;border-radius:99px;overflow:hidden;background:var(--s4)}
+.leg{display:flex;justify-content:space-between;padding-top:4px;font:600 12px/18px Inter;gap:8px;flex-wrap:wrap}
+.leg span{display:flex;align-items:center;gap:4px}.leg .dot{width:8px;height:8px}
+.fl{position:absolute;display:flex;align-items:center;gap:8px;border-radius:8px;box-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);font:600 11px/16px Inter;letter-spacing:.33px}
+/* generic icons */
+.ico{display:grid;place-items:center;border-radius:8px;background:var(--s2);color:var(--blue);flex:none}
+.lnk{display:flex;align-items:center;gap:8px;font:600 13px/18px Inter;letter-spacing:.13px;color:var(--blue)}
+/* achievement */
+.s1{background:var(--s1)}.s5{background:var(--s5)}
+.g4{grid-template-columns:repeat(4,1fr);gap:16px}
+.a{display:flex;flex-direction:column;justify-content:space-between;gap:32px;box-shadow:0 2px 8px -2px rgba(20,43,74,.05)}
+.a h3{font:800 32px/32px Manrope;letter-spacing:-.64px;color:var(--h);padding:16px 0 8px}
+.a p{font-size:15px;line-height:24px}
+/* steps */
+.g4.st{gap:24px;position:relative;align-items:start}
+.st::before{content:"";position:absolute;left:48px;right:48px;top:48px;height:2px;background:var(--s2)}
+.st .card{position:relative;padding-bottom:48px}.st .n{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 20px/28px Manrope;letter-spacing:-.2px;box-shadow:0 4px 6px -1px rgba(0,0,0,.1)}
+.st h3,.dc h3,.cl h3{font:700 20px/28px Manrope;letter-spacing:-.2px;color:var(--h);padding-top:16px}
+.st p,.cl p{font-size:15px;line-height:24px;padding:8px 0 16px}
+.st .lnk{font:600 11px/16px Inter;letter-spacing:.33px}
+/* deal options */
+.g3{grid-template-columns:repeat(3,1fr)}
+.dc{padding:40px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.dc.hot{box-shadow:0 0 0 2px rgba(14,82,207,.2),0 4px 6px -1px rgba(0,0,0,.1)}
+.dc .ico{width:56px;height:56px;font-size:32px}
+.dc small{display:block;font:700 11px/16px Inter;letter-spacing:.55px;text-transform:uppercase;padding-top:22px}
+.dc h3{font-size:28px;line-height:36px;letter-spacing:-.56px;padding-top:6px}
+.dc p{font-size:15px;line-height:24.38px;padding-top:7px;flex:1}
+.dc ul{list-style:none;margin:24px 0;padding:16px;border-radius:8px;background:var(--s1);display:grid;gap:8px;font:600 13px/18px Inter;letter-spacing:.13px;color:var(--ink)}
+.dc.hot ul{background:var(--s2)}.dc li{display:flex;gap:8px;align-items:center}.dc li .i{font-size:18px;color:var(--blue)}
+.dc .btn{width:100%;padding:8px;background:var(--s3);color:var(--h)}.dc.hot .btn{background:var(--blue);color:#fff}
+.ribbon{position:absolute;top:0;right:0;background:var(--blue);color:#fff;border-radius:0 0 0 8px;padding:4px 12px;font:700 11px/16px Inter;letter-spacing:.55px}
+/* simulator */
+.con{background:var(--card);border-radius:16px;padding:40px;box-shadow:0 24px 60px -15px rgba(20,43,74,.12);display:grid;grid-template-columns:5fr 7fr;gap:40px}
+.lp{display:flex;flex-direction:column;gap:16px}
+.ph{display:flex;justify-content:space-between;align-items:center;padding-bottom:4px}
+.ph b{font:700 16px/24px Manrope;letter-spacing:-.08px;color:var(--h)}
+.pl{background:var(--s2);color:var(--blue);border-radius:99px;padding:2px 10px;font:600 11px/16px Inter;letter-spacing:.33px}
+.sl{background:var(--s1);border-radius:12px;padding:16px}
+.sl .r{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;font:600 13px/18px Inter;letter-spacing:.13px;color:var(--ink)}
+.sl .r b{font:700 20px/28px Manrope;letter-spacing:-.2px;color:var(--blue)}
+input[type=range]{width:100%;accent-color:var(--blue);margin:0}
+.sl .m2{display:flex;justify-content:space-between;padding-top:8px;font-size:11px;line-height:16.5px;gap:4px}
+.ig{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ig>div{background:var(--s1);border-radius:8px;padding:8px;font:500 11px/16px Inter;letter-spacing:.33px;display:flex;flex-direction:column;gap:4px;justify-content:center}
+.ig b{display:block;background:var(--card);border-radius:4px;padding:8px 12px;font:700 16px/24px Manrope;letter-spacing:-.08px;color:var(--h)}
+.pills{display:flex;gap:8px}.pills button{flex:1;border:0;border-radius:8px;padding:8px 4px;background:var(--s1);color:var(--txt);font:600 13px/18px Inter;letter-spacing:.13px;cursor:pointer}.pills .on{background:var(--blue);color:#fff;font-weight:700}
+.rs{display:flex;justify-content:space-between;align-items:center;padding-top:8px;font:400 12px/18px Inter;gap:8px;flex-wrap:wrap}.rs b{color:var(--blue);font-weight:600}
+.rp{display:flex;flex-direction:column;gap:24px}
+.yc{background:var(--s1);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:16px}
+.yc .t{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.yc h4{font:700 20px/28px Manrope;letter-spacing:-.2px;color:var(--h)}.yc .t p{font-size:13px;line-height:20px}
+.bl{display:flex;justify-content:space-between;align-items:center;font:600 13px/18px Inter;letter-spacing:.13px;color:var(--ink);margin-bottom:4px;gap:8px}.bl b{font-weight:700;color:var(--h)}
+.bt{height:16px;border-radius:99px;background:var(--s4);overflow:hidden}.bt i{display:block;height:100%;border-radius:99px}
+.bars{display:grid;gap:16px}
+.hp{background:var(--tdk);color:var(--mint);border-radius:4px;padding:0 6px;font:700 10px/18px Inter;letter-spacing:.13px;margin-left:8px}
+.sh3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sh3>div{padding:16px}.sh3 small{display:block;font:600 11px/16px Inter;letter-spacing:.55px;text-transform:uppercase}
+.sh3 strong{display:block;font:800 20px/28px Manrope;letter-spacing:-.2px;padding:4px 0}
+.sh3 span{display:flex;align-items:center;gap:4px;color:var(--teal);font:600 11px/16.5px Inter}
+.pa{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font:500 11px/16px Inter;letter-spacing:.33px}
+.pa span.b{border-radius:99px;padding:4px 10px;font:700 12px/18px Inter;letter-spacing:0}
+.it{font:italic 400 12px/18px Inter;padding-top:8px}
+/* nisp */
+.cl{padding:40px;display:flex;flex-direction:column;justify-content:space-between}
+.cl .top{display:flex;justify-content:space-between;align-items:center}.cl .ico{width:40px;height:40px;font-size:24px}
+.cl h3{padding-top:16px}.cl p{padding:8px 0 24px}
+.cl .lnk{font:600 11px/16px Inter;letter-spacing:.33px;color:var(--teal)}
+.bn{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:16px;flex-wrap:wrap}
+.bn>div{display:flex;align-items:center;gap:12px}.bn .i{font-size:28px;color:var(--blue)}
+.bn b{display:block;font:700 16px/24px Manrope;letter-spacing:-.08px;color:var(--h)}.bn span{font-size:13px;line-height:20px}
+.bn .btn{padding:8px 24px;font:700 13px/18px Inter;letter-spacing:.13px}
+.note{font:italic 400 12px/18px Inter;text-align:center;margin-top:16px}
+/* lead */
+.lead2{display:grid;grid-template-columns:5fr 7fr;gap:40px;align-items:center}
+.lead2 h2{padding:16px 0}.lead2 .sub{padding-bottom:16px}
+.bx{background:var(--s1);border-radius:12px;padding:24px;display:grid;gap:16px;margin-top:8px}
+.bx div{display:flex;gap:12px;align-items:flex-start}.bx .i{font-size:22px;color:var(--blue);margin-top:2px}
+.bx b{display:block;font:700 16px/24px Manrope;letter-spacing:-.08px;color:var(--h)}.bx span{font-size:13px;line-height:20px}
+.fm{background:var(--card);border-radius:16px;padding:40px;box-shadow:0 16px 40px -8px rgba(20,43,74,.08)}
+.fm h3{font:700 20px/28px Manrope;letter-spacing:-.2px;color:var(--h);margin-bottom:16px}
+.fm form{display:grid;gap:16px}.fr{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:flex;flex-direction:column;gap:4px;font:600 11px/16px Inter;letter-spacing:.33px;color:var(--ink)}
+input,select,textarea{font:400 15px/19px Inter;color:var(--ink);background:var(--s1);border:0;border-radius:8px;padding:12px 14px;width:100%;outline-offset:2px}
+input::placeholder,textarea::placeholder{color:var(--ph)}textarea{height:92px;resize:vertical;line-height:24px}
+select{padding:11px 18px}
+.fm .btn{width:100%;font:700 16px/24px Manrope;box-shadow:0 4px 8px rgba(14,82,207,.25)}
+.sec-n{display:flex;gap:8px;align-items:center;justify-content:center;padding-top:8px;font:600 11px/16px Inter;letter-spacing:.33px;text-align:center}
+/* cta */
+.cta{background:var(--navy);padding:96px 0;color:#ebf1ff}
+.cta::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(56,109,233,.18),rgba(56,109,233,0) 50%)}
+.cta .w{position:relative;display:flex;flex-direction:column;align-items:center;gap:64px;text-align:center}
+.cta .eb{color:var(--mint)}.cta h2{font:800 56px/68px Manrope;letter-spacing:-1.68px;color:#ebf1ff;padding-top:2px}.cta h2 em{font-style:normal;color:var(--mint);display:block}
+.cta .sub{color:var(--mut);max-width:672px;line-height:29.25px;padding-top:8px}
+.cta .ctas{justify-content:center;padding-top:24px}.cta .btn{background:var(--bg);color:var(--navy);padding:16px 40px;font-weight:700;box-shadow:0 10px 25px -5px rgba(0,0,0,.3)}.cta .btn.sec{background:var(--navy2);color:#ebf1ff;padding:16px 24px;box-shadow:none;font-weight:600}
+.dg{width:100%;max-width:896px;background:rgba(20,43,74,.6);backdrop-filter:blur(12px);border-radius:16px;padding:24px;display:grid;grid-template-columns:3fr 1fr 3fr;gap:8px;align-items:center;text-align:left}
+.core{background:var(--navy);border-radius:12px;padding:16px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.core .ico{width:48px;height:48px;border-radius:50%;background:#386de9;color:#fff;font-size:24px;margin-bottom:8px}.core b{font:700 16px/24px Manrope;letter-spacing:-.08px}.core span{font:600 11px/16px Inter;letter-spacing:.33px;color:var(--mut)}
+.arr{display:grid;place-items:center;font-size:32px;color:var(--mut)}
+.br{display:grid;gap:8px}.br div{background:rgba(0,22,50,.8);border-radius:8px;padding:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;font:600 13px/18px Inter;letter-spacing:.13px}
+.br div span{display:flex;gap:8px;align-items:center}.br .i{font-size:18px;color:var(--mut)}.br code{font:700 11px/16px "Liberation Mono",ui-monospace,monospace;letter-spacing:.33px;color:var(--mut);white-space:nowrap}
+/* reviews */
+.rv{padding:40px;display:flex;flex-direction:column;justify-content:space-between}
+.rv blockquote{margin:16px 0 24px;font:italic 400 18px/28px Inter;color:var(--ink)}
+.rv b{display:block;font:700 16px/24px Manrope;letter-spacing:-.08px;color:var(--h);padding-top:16px}.rv span{font-size:13px;line-height:20px}
+.rv .chip{border-radius:99px;padding:4px 12px;align-self:flex-start}
+/* faq */
+.faq{max-width:896px;margin:0 auto;padding:0 32px}
+.fq{background:var(--card);border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.05);padding:24px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:16px;font:600 20px/28px Manrope;letter-spacing:-.2px;color:var(--h);cursor:pointer;width:100%;border:0;text-align:left}
+.fq .i{font-size:24px;transition:transform .2s}.fq.o .i{transform:rotate(180deg)}
+/* footer */
+footer{background:var(--navy2)}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;padding-top:64px;padding-bottom:64px}
+footer .logo{color:#ebf1ff}footer p,footer a{font-size:13px;line-height:20px;color:var(--mut)}
+.fg p.d{font-size:15px;line-height:24px;max-width:384px;padding-top:16px}
+.fg h4{font:600 16px/24px Manrope;letter-spacing:-.08px;color:#ebf1ff;margin-bottom:8px}.fg a{display:block;margin-bottom:4px}
+.fb{background:var(--navy);padding:24px 0}.fb .w{display:flex;justify-content:space-between;gap:24px;align-items:center}
+.fb p:last-child{max-width:672px;color:rgba(125,147,183,.8)}
+/* responsive */
+@media(max-width:1024px){nav{display:none}.hero .w,.con,.lead2{grid-template-columns:1fr}.g4{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr}.st::before{display:none}.fg{grid-template-columns:1fr 1fr}.fb .w{flex-direction:column;align-items:flex-start}.dash{margin-top:16px}h1{font-size:44px;line-height:54px}.cta h2{font-size:44px;line-height:54px}}
+@media(max-width:640px){section,.cta{padding:64px 0}.w,.faq{padding:0 20px}h2{font-size:30px;line-height:38px}h1{font-size:36px;line-height:44px}.cta h2{font-size:36px;line-height:44px}.g4,.sh3,.fr,.fg{grid-template-columns:1fr}.trust{flex-direction:column}.mx{flex-direction:column}.dg{grid-template-columns:1fr}.arr{transform:rotate(90deg)}.con,.fm,.dc,.cl,.rv{padding:24px}.act .lnkx,.act .av{display:none}.pills{flex-wrap:wrap}.pills button{flex:1 1 40%}.fq{font-size:17px;line-height:24px;padding:20px}.fl{display:none}.chart .x span:nth-child(even){display:none}.cta .btn{padding:16px 24px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+<symbol id="chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+<symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-4 3-6 6.5-6s6 2 6.5 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4 1.5 4.5 5"/></symbol>
+<symbol id="doc" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></symbol>
+<symbol id="gav" viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M4 8l8-4 8 4M6 8l-3 7h6zM18 8l-3 7h6z"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="tune" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+<symbol id="bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0012 3z"/></symbol>
+<symbol id="swap" viewBox="0 0 24 24"><path d="M4 8h14l-3-3M20 16H6l3 3"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="M8 5l8 7-8 7"/></symbol>
+<symbol id="pct" viewBox="0 0 24 24"><path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></symbol>
+<symbol id="bag" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3"/></symbol>
+</defs></svg>
+
+<header><div class="w">
+<a class="logo" href="#top"><b><svg class="i" style="font-size:18px"><use href="#gav"/></svg></b>FairDeal</a>
+<nav><a href="#top">Home</a><a href="#how">How It Works</a><a href="#options">Deal Options</a><a href="#features">Features</a><a href="#faq">FAQs</a></nav>
+<div class="act"><a class="lnkx" href="#lead">Login</a><a class="btn" href="#sim">Try Simulator</a><span class="av"><svg class="i" style="font-size:18px"><use href="#users"/></svg></span></div>
+</div></header>
+
+<main id="top">
+<section class="hero" style="background:var(--bg)"><i class="glow"></i><i class="glow2"></i>
+<div class="w">
+<div class="l">
+<span class="pill"><i class="dot"></i>Built for Academic Innovation</span>
+<h1>Your Invention Deserves a <em>Fair Deal.</em></h1>
+<p class="lead">Compare licensing, patent assignment, and startup equity options. Understand what every stakeholder gets, check NISP 2019 guidelines, and make informed decisions — all in one place.</p>
+<div class="ctas"><a class="btn" href="#sim">Explore the Simulator <svg class="i" style="font-size:20px"><use href="#arr"/></svg></a><a class="btn sec" href="#how">See How It Works</a></div>
+<div class="trust"><div><svg class="i"><use href="#shield"/></svg>NISP 2019 Rule Checks</div><div><svg class="i"><use href="#chart"/></svg>5-Year Deal Comparison</div><div><svg class="i"><use href="#doc"/></svg>Simple Term Sheet Export</div></div>
+</div>
+<div class="dash">
+<div class="dh"><div><i class="dot" style="width:12px;height:12px;background:var(--blue)"></i><b class="m" style="color:var(--h);font-size:16px;letter-spacing:-.08px">FairDeal Engine</b><span class="tag">v2.4</span></div><span class="ok"><i class="dot"></i>Policy Compliant (NISP 2019)</span></div>
+<div class="mx">
+<div><div><small>A · License</small><strong>₹12.5L Upfront</strong><span>+3.0% Royalty</span></div><div class="t"><i>Est. 5Y Total</i><b>₹34.5 Lakhs</b></div></div>
+<div><div><small>B · Assignment</small><strong>₹45.0L Buyout</strong><span>Full Transfer</span></div><div class="t"><i>Est. 5Y Total</i><b style="color:var(--h)">₹45.0 Lakhs</b></div></div>
+<div class="hl"><div><small style="color:var(--blue);display:flex;justify-content:space-between;gap:4px">C · Startup <span class="hyb">Hybrid</span></small><strong>₹5.0L + 5.5% Eq</strong><span>+1.5% Royalty</span></div><div class="t"><i>Est. 5Y Total</i><b style="color:var(--teal)">₹62.0 Lakhs</b></div></div>
+</div>
+<div class="chart"><div class="r"><span>5-Year Cumulative Yield Trajectory (₹ in Lakhs)</span><span>Baseline: ₹50L Annual Sales</span></div>
+<svg viewBox="0 0 512 112" preserveAspectRatio="none"><defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e52cf" stop-opacity=".25"/><stop offset="1" stop-color="#0e52cf" stop-opacity="0"/></linearGradient></defs><g stroke="#d8e3fa" stroke-width="1"><path d="M0 22.4h512M0 56h512M0 89.6h512"/></g><path d="M0 61.6h512" stroke="#7d93b7" stroke-dasharray="4 4" fill="none"/><path d="M0 100C100 96 180 80 260 54S420 20 512 13V112H0z" fill="url(#gr)"/><path d="M0 100C100 96 180 80 260 54S420 20 512 13" stroke="#0e52cf" stroke-width="3" fill="none"/><path d="M0 84C120 78 300 66 512 54" stroke="#001632" stroke-width="2" fill="none" opacity=".6"/></svg>
+<div class="x"><span>Year 1</span><span>Year 2</span><span>Year 3</span><span>Year 4</span><span>Year 5 (₹50L Peak)</span></div></div>
+<div><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font:500 11px/16px Inter;letter-spacing:.33px;margin-bottom:6px"><span>Equitable Stakeholder Distribution:</span><b style="color:var(--h)">₹62.0L Simulated Yield</b></div>
+<div class="bar"><i style="width:30%;background:var(--navy)"></i><i style="width:50%;background:var(--blue)"></i><i style="width:20%;background:var(--teal)"></i></div>
+<div class="leg"><span><i class="dot" style="background:var(--navy)"></i>College (30%)</span><span style="color:var(--blue)"><i class="dot" style="background:var(--blue)"></i>Inventor (50%)</span><span><i class="dot"></i>Partner (20%)</span></div></div>
+<div class="fl" style="top:-16px;right:-16px;background:var(--navy2);color:#ebf1ff;padding:8px 14px"><svg class="i" style="font-size:16px"><use href="#ok"/></svg>Clause 3.2.1 Royalty cap verified</div>
+<div class="fl" style="bottom:-19px;left:-16px;background:var(--card);color:var(--h);padding:10px 16px;font-size:13px;letter-spacing:.13px"><svg class="i" style="font-size:18px;color:var(--blue)"><use href="#bag"/></svg>Sales Target: ₹50,00,000</div>
+</div>
+</div></section>
+
+<section class="s1" id="features" style="padding:64px 0"><div class="w">
+<div class="hd"><span class="eb">Analytical Rigor</span><h2>Making Innovation Partnerships More Transparent.</h2><p class="sub">Better decisions begin with a clear understanding of every deal.</p></div>
+<div class="g g4">
+<div class="card a"><div><span class="ico" style="width:48px;height:48px;font-size:26px"><svg class="i"><use href="#swap"/></svg></span><h3>3 Deal Models</h3><p>Compare licensing, assignment, and startup equity side by side.</p></div><span class="lnk">Direct Comparison <svg class="i" style="font-size:16px"><use href="#arr"/></svg></span></div>
+<div class="card a"><div><span class="ico" style="width:48px;height:48px;font-size:26px"><svg class="i"><use href="#chart"/></svg></span><h3>5-Year Projection</h3><p>Understand how deal outcomes and cash flows change over time.</p></div><span class="lnk" style="color:var(--h)">Dynamic Modelling <svg class="i" style="font-size:16px"><use href="#bolt"/></svg></span></div>
+<div class="card a"><div><span class="ico" style="width:48px;height:48px;font-size:26px;background:rgba(0,49,39,.1);color:var(--teal)"><svg class="i"><use href="#shield"/></svg></span><h3>NISP 2019 Checks</h3><p>Identify potential policy violations and clause conflicts before finalising a deal.</p></div><span class="lnk" style="color:var(--teal)">Regulatory Guardrails <svg class="i" style="font-size:16px"><use href="#ok"/></svg></span></div>
+<div class="card a"><div><span class="ico" style="width:48px;height:48px;font-size:26px;background:rgba(56,109,233,.15)"><svg class="i"><use href="#users"/></svg></span><h3>3 Stakeholders</h3><p>Understand the transparent distribution of benefits for colleges, inventors, and companies.</p></div><span class="lnk">Aligned Incentives <svg class="i" style="font-size:16px"><use href="#arr"/></svg></span></div>
+</div></div></section>
+
+<section id="how"><div class="w">
+<div class="hd c"><span class="eb">Standardised Methodology</span><h2>From Invention to Agreement in Four Simple Steps.</h2><p class="sub">No complicated financial knowledge needed. Just enter your deal details and let the simulator make the comparison easier.</p></div>
+<div class="g g4 st">
+<div class="card"><span class="n" style="background:var(--navy)">01</span><h3>Enter Deal Details</h3><p>Add the upfront fee, royalty rate, equity share, and expected sales.</p><span class="lnk"><svg class="i" style="font-size:18px"><use href="#tune"/></svg>Numeric Input Engine</span></div>
+<div class="card"><span class="n" style="background:var(--blue)">02</span><h3>Choose Deal Options</h3><p>Set up three possible deal structures for the same invention.</p><span class="lnk"><svg class="i" style="font-size:18px"><use href="#swap"/></svg>Multi-Model Scenarios</span></div>
+<div class="card"><span class="n" style="background:var(--teal)">03</span><h3>Check Compliance</h3><p>See whether your proposed terms follow NISP 2019 guidelines, with clear clause references.</p><span class="lnk" style="color:var(--teal)"><svg class="i" style="font-size:18px"><use href="#shield"/></svg>Policy Harbors Audit</span></div>
+<div class="card"><span class="n" style="background:var(--navy2);color:#ebf1ff">04</span><h3>Compare &amp; Export</h3><p>Review five-year outcomes and generate a simple draft term sheet.</p><span class="lnk" style="color:var(--navy2)"><svg class="i" style="font-size:18px"><use href="#doc"/></svg>1-Click Term Sheet</span></div>
+</div></div></section>
+
+<section class="s1" id="options"><div class="w">
+<div class="hd"><span class="eb">Deal Structuring Architecture</span><h2>Three Ways to Turn an Invention into Opportunity.</h2><p class="sub">Every invention has a different commercial journey. Compare the deal structures before making a decision.</p></div>
+<div class="g g3">
+<div class="card dc"><span class="ico"><svg class="i"><use href="#doc"/></svg></span><small>Structure Option A</small><h3>Licensing</h3><p>Allow a company to use your invention in exchange for an upfront payment and ongoing royalties.</p><ul><li><svg class="i"><use href="#ok"/></svg>Upfront licensing fee</li><li><svg class="i"><use href="#ok"/></svg>Royalty percentage</li><li><svg class="i"><use href="#ok"/></svg>Potential recurring income</li></ul><a class="btn" href="#lead">Explore Licensing</a></div>
+<div class="card dc"><span class="ico"><svg class="i"><use href="#swap"/></svg></span><small>Structure Option B</small><h3>Patent Assignment</h3><p>Transfer ownership of the patent to another party in exchange for an agreed payment.</p><ul><li><svg class="i"><use href="#ok"/></svg>One-time assignment payment</li><li><svg class="i"><use href="#ok"/></svg>Transfer of patent ownership</li><li><svg class="i"><use href="#ok"/></svg>Clear ownership terms</li></ul><a class="btn" href="#lead">Explore Assignment</a></div>
+<div class="card dc hot"><span class="ribbon">Incubation Path</span><span class="ico" style="background:rgba(56,109,233,.2)"><svg class="i"><use href="#bolt"/></svg></span><small style="color:var(--blue)">Structure Option C</small><h3>Startup Equity</h3><p>Commercialise the invention through a startup while sharing ownership with the college or other stakeholders.</p><ul><li><svg class="i"><use href="#ok"/></svg>Startup equity participation</li><li><svg class="i"><use href="#ok"/></svg>Royalty considerations</li><li><svg class="i"><use href="#ok"/></svg>Long-term business potential</li></ul><a class="btn" href="#lead">Explore Startup Deals</a></div>
+</div></div></section>
+
+<section id="sim"><div class="w">
+<div class="hd c w8"><span class="eb">Live Financial Sandbox</span><h2>See How Small Changes Shape Big Outcomes.</h2><p class="sub">Adjust expected sales and instantly understand how each deal option affects the college, inventor, and company.</p></div>
+<div class="con">
+<div class="lp">
+<div class="ph"><b>Simulation Inputs</b><span class="pl">Active Model</span></div>
+<div class="sl"><div class="r"><span>Expected Annual Sales</span><b>₹50,00,000</b></div><input type="range" min="10" max="150" value="50" aria-label="Expected annual sales"><div class="m2"><span>₹10 Lakhs (Min)</span><span>₹50 Lakhs (Current)</span><span>₹1.50 Crore</span></div></div>
+<div class="ig"><div>Upfront Fee (₹)<b>₹10,00,000</b></div><div>Royalty Rate<b style="color:var(--blue)">3.0%</b></div><div>College Equity<b style="color:var(--teal)">5.0%</b></div><div style="font-weight:500;letter-spacing:0">NISP Safe Harbor (2–9.5%)<span style="display:flex;align-items:center;gap:4px;color:var(--teal);font-weight:600;letter-spacing:.33px"><i class="dot"></i>Within Bounds</span></div></div>
+<div><div style="font:600 11px/16px Inter;letter-spacing:.33px;margin-bottom:8px">Projection Horizon</div><div class="pills"><button>3 Years</button><button class="on">5 Years</button><button>7 Years</button><button>10 Years</button></div></div>
+<div class="rs"><span>Scenario ID: #FD-9941</span><b>Reset to Default Baseline</b></div>
+</div>
+<div class="rp">
+<div class="yc"><div class="t"><div><h4>5-Year Cumulative Yield Comparison</h4><p>Comparative financial realization under ₹50L projected run-rate</p></div><span class="chip">INR Lakhs</span></div>
+<div class="bars">
+<div><div class="bl"><span>Licensing Deal (Royalty + Upfront)</span><b>₹38,50,000</b></div><div class="bt"><i style="width:61%;background:var(--blue)"></i></div></div>
+<div><div class="bl"><span>Patent Assignment (One-time Buyout)</span><b>₹45,00,000</b></div><div class="bt"><i style="width:71%;background:var(--navy)"></i></div></div>
+<div><div class="bl"><span>Startup Equity Hybrid Model<span class="hp">Highest Potential</span></span><b style="color:var(--teal)">₹62,80,000</b></div><div class="bt"><i style="width:100%;background:var(--teal)"></i></div></div>
+</div></div>
+<div class="sh3"><div class="card"><small>College Receives</small><strong>₹14,20,000</strong><span><svg class="i" style="font-size:14px"><use href="#ok"/></svg>Compliant</span></div><div class="card"><small>Inventor Receives</small><strong style="color:var(--blue)">₹28,40,000</strong><span><svg class="i" style="font-size:14px"><use href="#ok"/></svg>Compliant</span></div><div class="card"><small>Company Retains</small><strong style="color:var(--navy2)">₹19,40,000</strong><span><svg class="i" style="font-size:14px"><use href="#ok"/></svg>Compliant</span></div></div>
+<div><div class="pa"><span>Policy Audit States:</span><span class="b" style="background:var(--tdk);color:var(--mint)">● Compliant</span><span class="b" style="background:var(--s4);color:var(--h)">▲ Needs Review</span><span class="b" style="background:#ffdad6;color:#93000a">✕ Policy Limit Exceeded</span></div><p class="it">Illustrative projections based on user-provided assumptions.</p></div>
+</div></div></div></section>
+
+<section class="s5"><div class="w">
+<div class="hd" style="max-width:768px"><span class="eb">Statutory Integrity</span><h2>Stay Aligned with NISP 2019 Guidelines.</h2><p class="sub">Understand important policy limits before discussing your commercialisation agreement.</p></div>
+<div class="g g3" style="padding:24px 0 8px">
+<div class="card cl"><div><div class="top"><span class="ico"><svg class="i"><use href="#users"/></svg></span><span class="chip">Clause 3.1</span></div><h3>Joint Ownership</h3><p>When college resources are substantially used in developing an invention, ownership may be shared between the institution and inventor.</p></div><span class="lnk"><svg class="i" style="font-size:16px"><use href="#ok"/></svg>Institutional Asset Rule</span></div>
+<div class="card cl"><div><div class="top"><span class="ico"><svg class="i"><use href="#pct"/></svg></span><span class="chip" style="color:var(--blue)">Clause 3.4.a</span></div><h3>Royalty Limits</h3><p>For inventor startups, royalties should generally not exceed 4% of sales, with 1–2% preferred to preserve business health.</p></div><span class="lnk" style="color:var(--blue)"><svg class="i" style="font-size:16px"><use href="#shield"/></svg>Founder-Friendly Cap</span></div>
+<div class="card cl"><div><div class="top"><span class="ico"><svg class="i"><use href="#chart"/></svg></span><span class="chip" style="color:var(--navy2)">Clause 3.2.b</span></div><h3>College Equity</h3><p>College equity participation in startups may range strictly from 2% to 9.5%, preventing institutional over-dilution of founders.</p></div><span class="lnk" style="color:var(--h)"><svg class="i" style="font-size:16px"><use href="#ok"/></svg>2%–9.5% Safe Harbor</span></div>
+</div>
+<div class="card bn"><div><svg class="i"><use href="#gav"/></svg><span><b>Need statutory deal validation?</b>Check your custom term parameters against our pre-loaded NISP 2019 validation matrix.</span></div><a class="btn" href="#lead">Check Your Deal Against Policy →</a></div>
+<p class="note">Note: Institutional IPR and startup policies may differ and take precedence over national model guidelines.</p>
+</div></section>
+
+<section id="lead"><div class="w lead2">
+<div><span class="eb">Personalized Onboarding</span><h2>Let’s Find the Right Deal Structure for Your Invention.</h2><p class="sub">Tell us a little about your invention and your organisation. Start exploring transparent commercialisation options.</p>
+<div class="bx"><div><svg class="i"><use href="#swap"/></svg><span><b>Compare deals side-by-side</b>Simulate multi-tier royalties, upfront milestones, and institutional cap table splits.</span></div><div><svg class="i"><use href="#chart"/></svg><span><b>Mathematical clarity for stakeholders</b>Provide student inventors and deans with unambiguous 5-year cash-flow schedules.</span></div><div><svg class="i"><use href="#doc"/></svg><span><b>Discussion-ready draft term sheet</b>Export clean, plain-language PDF term sheets to present directly to committee review.</span></div></div></div>
+<div class="fm"><h3>Initiate Deal Review</h3>
+<form onsubmit="return false">
+<div class="fr"><label>Full Name<input placeholder="Dr. Aarav Mehta"></label><label>Email Address<input type="email" placeholder="aarav@institute.ac.in"></label></div>
+<div class="fr"><label>Organisation / College Name<input placeholder="National Institute of Technology"></label><label>Your Role<select><option>Select your role</option><option>Faculty Inventor</option><option>Student Inventor</option><option>Tech Transfer Officer</option><option>Industry Partner</option></select></label></div>
+<label>Invention Name<input placeholder="E.g., Low-Cost Non-Invasive Biosensor Matrix"></label>
+<label>Short Description &amp; Stage<textarea placeholder="Provide patent filing status (e.g. Provisional, Granted) and commercial objective..."></textarea></label>
+<button class="btn">Get Started <svg class="i" style="font-size:20px"><use href="#arr"/></svg></button>
+<div class="sec-n"><svg class="i" style="font-size:16px"><use href="#lock"/></svg>We respect your intellectual property. Your invention details are strictly confidential.</div>
+</form></div></div></section>
+
+<section class="cta"><div class="w">
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px;max-width:768px"><span class="eb">Unbiased Decision Support</span><h2>Don’t Guess the Deal. <em>Compare It.</em></h2><p class="sub">Explore three possible agreements, understand the numbers, and take your next discussion forward with confidence.</p><div class="ctas"><a class="btn" href="#sim">Try the Fair Deal Simulator <svg class="i" style="font-size:20px"><use href="#arr"/></svg></a><a class="btn sec" href="#sim">View Sample Comparison</a></div></div>
+<div class="dg"><div class="core"><span class="ico"><svg class="i"><use href="#bulb"/></svg></span><b>Invention Core IP</b><span>Single Patent or Tech Asset</span></div><div class="arr"><svg class="i"><use href="#chev"/></svg></div><div class="br"><div><span><svg class="i"><use href="#doc"/></svg>Licensing Contract</span><code>Upfront + %</code></div><div><span><svg class="i"><use href="#swap"/></svg>Patent Assignment</span><code>100% Transfer</code></div><div><span><svg class="i"><use href="#bolt"/></svg>Startup Equity Deal</span><code style="color:var(--mint)">Cap Table %</code></div></div></div>
+</div></section>
+
+<section class="s1"><div class="w">
+<div class="hd"><span class="eb">Field-Tested Insights</span><h2>Built to Make Better Deal Conversations Possible.</h2><p class="sub">Designed around the needs of the people who turn academic research into real-world opportunities.</p></div>
+<div class="g g3">
+<div class="card rv"><div><span class="chip">[Faculty Inventor Feedback]</span><blockquote>“Add genuine feedback from a faculty inventor after user testing.”</blockquote></div><div><b>Faculty Researcher</b><span>Senior Research Faculty, DeepTech</span></div></div>
+<div class="card rv"><div><span class="chip" style="background:rgba(56,109,233,.15);color:var(--blue)">[IPR Cell Feedback]</span><blockquote>“Add genuine feedback from an institutional IPR representative.”</blockquote></div><div><b>Tech Transfer Officer</b><span>Head of IPR &amp; Technology Transfer Cell</span></div></div>
+<div class="card rv"><div><span class="chip" style="background:rgba(0,49,39,.1);color:var(--teal)">[Startup / Company Feedback]</span><blockquote>“Add genuine feedback from a company or startup representative.”</blockquote></div><div><b>Industry Partner</b><span>Commercial Licensing Director</span></div></div>
+</div></div></section>
+
+<section id="faq"><div class="faq">
+<div class="hd c" style="max-width:none"><span class="eb">Clarity &amp; Confidence</span><h2>Questions? We’ve Made Things Simple.</h2><p class="sub">Everything you need to know about comparing academic deal terms.</p></div>
+<div id="fl" style="margin-top:24px">
+<button class="fq">What is the Fair Deal Simulator?<svg class="i"><use href="#plus"/></svg></button>
+<button class="fq">What deal options can I compare?<svg class="i"><use href="#plus"/></svg></button>
+<button class="fq">What is NISP 2019?<svg class="i"><use href="#plus"/></svg></button>
+<button class="fq">How does the royalty calculation work?<svg class="i"><use href="#plus"/></svg></button>
+<button class="fq">Can I compare multiple deal options?<svg class="i"><use href="#plus"/></svg></button>
+<button class="fq">Can I change the expected sales?<svg class="i"><use href="#plus"/></svg></button>
+<button class="fq">Does the simulator provide legal advice?<svg class="i"><use href="#plus"/></svg></button>
+<button class="fq">Can I export the deal summary?<svg class="i"><use href="#plus"/></svg></button>
+</div></div></section>
+</main>
+
+<footer>
+<div class="w fg"><div><a class="logo" href="#top"><b><svg class="i" style="font-size:18px"><use href="#gav"/></svg></b>FairDeal</a><p class="d">Helping colleges, inventors, and companies make clearer, fairer decisions about commercialising academic inventions.</p></div>
+<div><h4>Quick Links</h4><a href="#top">Home</a><a href="#how">How It Works</a><a href="#options">Deal Options</a><a href="#features">Features</a><a href="#faq">FAQs</a></div>
+<div><h4>Resources</h4><a href="#">NISP 2019 Guidelines</a><a href="#">User Guide</a><a href="#">Sample Term Sheet</a></div>
+<div><h4>Legal</h4><a href="#">Privacy Policy</a><a href="#">Terms of Use</a><a href="#">Disclaimer</a></div></div>
+<div class="fb"><div class="w"><p>© 2026 FairDeal. All rights reserved.</p><p>FairDeal is an educational decision-support tool, not a substitute for legal or financial advice. Results are based on user-provided assumptions. Institutional policies may differ.</p></div></div>
+</footer>
+<script>
+document.querySelectorAll('.fq').forEach(b=>b.addEventListener('click',()=>b.classList.toggle('o')));
+document.querySelectorAll('.pills button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.pills button').forEach(x=>x.classList.remove('on'));b.classList.add('on')}));
+</script>
+</body>
+</html>
