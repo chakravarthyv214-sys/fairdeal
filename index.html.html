@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fair Deal Simulator – PS-08</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--tx:#1d2330;--mu:#5d6676;--bd:#dcd9cf;--ac:#1f5fbf;--ok:#1a7f4b;--wn:#b36b00;--bad:#c0262d;--c1:#1f5fbf;--c2:#c27a0e;--c3:#6a7a8c;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171d;--card:#1d222b;--tx:#e8eaee;--mu:#9aa3b2;--bd:#323946;--ac:#6ea3ff;--ok:#4cc58a;--wn:#e6a23c;--bad:#ff7077;--c1:#6ea3ff;--c2:#e6a23c;--c3:#8b98a9}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:14px}
+h1{font-size:22px;margin:4px 0}h2{font-size:17px;margin:22px 0 8px}h3{margin:0 0 8px;font-size:15px}
+.sub{color:var(--mu);margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+label{display:block;font-size:12px;color:var(--mu);margin:8px 0 2px}
+input,select,textarea{width:100%;padding:7px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--tx);font:inherit}
+input[type=range]{padding:0}input:disabled{opacity:.45}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.b{display:block;border-radius:6px;padding:5px 8px;margin-top:6px;font-size:13px}
+.fail{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
+.warn{background:color-mix(in srgb,var(--wn) 15%,transparent);color:var(--wn)}
+.ok{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.cl{display:block;font-size:11px;opacity:.85}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--bd);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}
+.bar{display:flex;height:16px;border-radius:4px;overflow:hidden;background:var(--bd);margin:4px 0}
+.bar i{display:block}.lg span{display:inline-block;margin-right:12px;font-size:12px}.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}
+.verdict{font-size:16px;font-weight:600;padding:10px;border-left:4px solid var(--ac);background:var(--card);border-radius:6px}
+button{background:var(--ac);color:#fff;border:0;border-radius:6px;padding:8px 14px;font:inherit;cursor:pointer}
+textarea{min-height:330px;font:12.5px/1.45 ui-monospace,Menlo,Consolas,monospace}
+.note{font-size:12px;color:var(--mu)}details{margin-top:8px}summary{cursor:pointer;color:var(--ac)}
+code{background:var(--bg);padding:1px 4px;border-radius:4px}
+</style></head><body><main>
+<h1>⚖️ Fair Deal Simulator</h1>
+<p class="sub">PS-08 · Compare licence, assignment and startup deals for a college invention against NISP 2019 limits. All sales numbers are <b>made-up illustrations</b>. Amounts in ₹ lakh (L = ₹1,00,000).</p>
+
+<h2>1. Shared assumptions</h2>
+<div class="card"><div class="grid">
+<div><label>Year-1 sales: <b id="s1v"></b> L (drag to see results change)</label><input type="range" id="s1" min="0" max="1000" step="10" value="200"></div>
+<div><label>Yearly sales growth %</label><input type="number" id="g" value="20"></div>
+<div><label>Company operating margin % (before deal payments)</label><input type="number" id="m" value="15"></div>
+<div><label>College resources used substantially?</label><select id="sub"><option value="1">Yes → joint ownership</option><option value="0">No</option></select></div>
+</div>
+<details><summary>Policy limits (edit to use your college’s own policy)</summary><div class="grid">
+<div><label>Royalty hard cap % (inventor startups)</label><input type="number" id="cap" value="4" step="0.5"></div>
+<div><label>Preferred royalty from % </label><input type="number" id="pl" value="1" step="0.5"></div>
+<div><label>Preferred royalty to %</label><input type="number" id="ph" value="2" step="0.5"></div>
+<div><label>College equity minimum %</label><input type="number" id="emin" value="2" step="0.5"></div>
+<div><label>College equity maximum %</label><input type="number" id="emax" value="9.5" step="0.5"></div>
+</div><p class="note">Defaults follow NISP 2019 as summarised in the problem statement. Clause names are shown instead of section numbers – check numbering against the official text.</p></details></div>
+
+<h2>2. Deal options</h2>
+<div class="grid" id="opts"></div>
+
+<h2>3. Who gets what over 5 years</h2>
+<div id="verdict" class="verdict"></div>
+<div class="lg" style="margin-top:8px"><span><i style="background:var(--c1)"></i>College</span><span><i style="background:var(--c2)"></i>Inventor</span><span><i style="background:var(--c3)"></i>Company / investors</span></div>
+<div class="grid" id="res"></div>
+
+<h2>4. The maths (kept simple)</h2>
+<div class="card note" style="font-size:13px">
+Sales in year t = Year-1 sales × (1 + growth)<sup>t−1</sup> · Royalty = sales × royalty % (none for assignment) · Upfront fee paid in year 1 · IP income = upfront + royalty, split by <b>college ownership %</b> (rest to inventor) · Company profit after deal = sales × margin − IP income · Equity holders get their % of that profit (only if positive); the company/investors keep the remainder.
+</div>
+
+<h2>5. Draft term sheet</h2>
+<div class="card"><label>Option to summarise</label><select id="tsel"></select>
+<label>Draft (select all and copy, or tap Copy)</label><textarea id="ts" readonly></textarea>
+<p><button id="cp">Copy term sheet</button> <span id="cpm" class="note"></span></p></div>
+<p class="note">Not legal or financial advice. NISP is guidance; each college’s own policy takes priority. Real deals need legal and financial advisers. Results depend entirely on made-up sales numbers. Not a contract, valuation or tax calculation.</p>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const TY={licence:"Licence (pay to use)",assignment:"Assignment (sell the patent)",startup:"Startup taking shares"};
+const O=[
+{name:"Option A",type:"licence",up:5,ro:5,eq:0,inv:0,own:50},
+{name:"Option B",type:"assignment",up:60,ro:0,eq:0,inv:0,own:50},
+{name:"Option C",type:"startup",up:2,ro:5,eq:11,inv:30,own:50}];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const f=v=>(v<0?"−":"")+"₹"+Math.abs(v).toFixed(1)+" L";
+const n=id=>parseFloat($("#"+id).value)||0;
+let G={};
+$("#opts").innerHTML=O.map((o,i)=>`<div class="card"><h3>${i+1}. <input data-i="${i}" data-k="name" value="${o.name}" style="width:70%"></h3>
+<label>Deal type</label><select data-i="${i}" data-k="type">${Object.entries(TY).map(([k,v])=>`<option value="${k}"${k==o.type?" selected":""}>${v}</option>`).join("")}</select>
+<div class="row"><div><label>Upfront fee (₹ L)</label><input type="number" data-i="${i}" data-k="up" value="${o.up}"></div>
+<div><label>Royalty % of sales</label><input type="number" step="0.5" data-i="${i}" data-k="ro" value="${o.ro}"></div>
+<div><label>College equity %</label><input type="number" step="0.5" data-i="${i}" data-k="eq" value="${o.eq}"></div>
+<div><label>Inventor equity %</label><input type="number" step="1" data-i="${i}" data-k="inv" value="${o.inv}"></div></div>
+<label>College share of ownership / IP income %</label><input type="number" data-i="${i}" data-k="own" value="${o.own}">
+<div id="chk${i}"></div></div>`).join("");
+$("#tsel").innerHTML=O.map((o,i)=>`<option value="${i}">${o.name}</option>`).join("");
+
+function rules(o){
+ const r=[],L=G;
+ if(o.type=="startup"){
+  if(o.ro>L.cap)r.push(["fail",`Royalty ${o.ro}% is above the ${L.cap}% cap`,"NISP 2019 – royalty limit for inventor startups"]);
+  else if(o.ro>L.ph)r.push(["warn",`Royalty ${o.ro}% is under the cap but above the preferred ${L.pl}–${L.ph}%`,"NISP 2019 – preferred royalty range"]);
+  if(o.eq<L.emin||o.eq>L.emax)r.push(["fail",`College equity ${o.eq}% is outside ${L.emin}–${L.emax}%`,"NISP 2019 – college equity in startups"]);
+ }else if(o.eq>0||o.inv>0)r.push(["warn","Equity is ignored for this deal type",""]);
+ if(L.sub&&o.own<=0)r.push(["fail","College has 0% ownership although it used resources substantially","NISP 2019 – joint ownership where college resources are used substantially"]);
+ if(o.own<0||o.own>100||o.eq+o.inv>100)r.push(["fail","Percentages are not valid (check ownership and equity totals)","Input check"]);
+ if(!r.some(x=>x[0]=="fail"))r.unshift(["ok","Passes all encoded limits",""]);
+ return r;
+}
+function calc(o){
+ const y=[];const sh=o.type=="startup";
+ for(let t=1;t<=5;t++){
+  const S=G.s1*Math.pow(1+G.g/100,t-1);
+  const ro=o.type=="assignment"?0:S*o.ro/100, up=t==1?o.up:0, ip=ro+up;
+  let col=ip*o.own/100, inv=ip*(100-o.own)/100;
+  const after=S*G.m/100-ip, pool=Math.max(0,after);
+  const ce=sh?pool*o.eq/100:0, ie=sh?pool*o.inv/100:0;
+  y.push({t,S,col:col+ce,inv:inv+ie,co:after-ce-ie});
+ }
+ const tot=k=>y.reduce((a,r)=>a+r[k],0);
+ return{y,col:tot("col"),inv:tot("inv"),co:tot("co")};
+}
+function ts(i){
+ const o=O[i],c=calc(o),r=rules(o),bad=r.some(x=>x[0]=="fail");
+ const L=[];
+ L.push("DRAFT TERM SHEET – FOR DISCUSSION ONLY","Invention: [name of invention]","Inventor(s): [name]    College: [name]    Company: [name]","",
+ "1. Deal type: "+TY[o.type],"2. Upfront fee: "+f(o.up)+" (paid in year 1)");
+ if(o.type=="assignment")L.push("3. Royalty: none (patent is sold outright)");
+ else L.push("3. Royalty: "+o.ro+"% of net sales");
+ L.push("4. Ownership / IP income split: college "+o.own+"%, inventor "+(100-o.own)+"%");
+ if(o.type=="startup")L.push("5. Equity: college "+o.eq+"%, inventor "+o.inv+"%, company / investors "+(100-o.eq-o.inv)+"%");
+ else L.push("5. Equity: none");
+ L.push("","6. Illustration over 5 years (MADE-UP sales: year 1 = "+f(G.s1)+", growth "+G.g+"% a year, margin "+G.m+"%):");
+ L.push("   College "+f(c.col)+" | Inventor "+f(c.inv)+" | Company / investors "+f(c.co));
+ L.push("","7. NISP 2019 check ("+(bad?"BREAKS A LIMIT":"no limit broken")+"):");
+ r.forEach(x=>L.push("   - "+x[1]+(x[2]?" ["+x[2]+"]":"")));
+ L.push("","8. Open points to discuss: milestones, patent costs, exclusivity, term and exit, reporting of sales.",
+ "","NOT LEGAL OR FINANCIAL ADVICE. NISP is guidance; the college’s own policy takes priority. This is not a contract. Get legal and financial advice before signing.");
+ return L.join("\n");
+}
+function update(){
+ G={s1:n("s1"),g:n("g"),m:n("m"),sub:$("#sub").value=="1",cap:n("cap"),pl:n("pl"),ph:n("ph"),emin:n("emin"),emax:n("emax")};
+ $("#s1v").textContent=G.s1;
+ document.querySelectorAll("[data-i]").forEach(e=>{const o=O[e.dataset.i],k=e.dataset.k;o[k]=(e.tagName=="SELECT"||k=="name")?e.value:(parseFloat(e.value)||0);});
+ O.forEach((o,i)=>{
+  const q=k=>document.querySelector(`[data-i="${i}"][data-k="${k}"]`);
+  q("ro").disabled=o.type=="assignment";q("eq").disabled=q("inv").disabled=o.type!="startup";
+  $("#chk"+i).innerHTML=rules(o).map(x=>`<span class="b ${x[0]}">${x[0]=="ok"?"✓":x[0]=="fail"?"✗":"!"} ${x[1]}${x[2]?`<span class="cl">${esc(x[2])}</span>`:""}</span>`).join("");
+ });
+ const C=O.map(calc);
+ $("#res").innerHTML=O.map((o,i)=>{const c=C[i],t=c.col+c.inv+Math.max(0,c.co)||1,bad=rules(o).some(x=>x[0]=="fail");
+  const pc=v=>Math.max(0,v)/t*100;
+  return `<div class="card"><h3>${esc(o.name)} · ${TY[o.type]} ${bad?'<span class="b fail" style="display:inline">breaks limit</span>':'<span class="b ok" style="display:inline">within limits</span>'}</h3>
+  <div class="bar"><i style="width:${pc(c.col)}%;background:var(--c1)"></i><i style="width:${pc(c.inv)}%;background:var(--c2)"></i><i style="width:${pc(c.co)}%;background:var(--c3)"></i></div>
+  <table><tr><td>College</td><td><b>${f(c.col)}</b></td></tr><tr><td>Inventor</td><td><b>${f(c.inv)}</b></td></tr><tr><td>Company / investors</td><td><b>${f(c.co)}</b></td></tr></table>
+  <details><summary>Year by year</summary><div class="scroll"><table><tr><th>Yr</th><th>Sales</th><th>College</th><th>Inventor</th><th>Company</th></tr>
+  ${c.y.map(r=>`<tr><td>${r.t}</td><td>${r.S.toFixed(1)}</td><td>${r.col.toFixed(1)}</td><td>${r.inv.toFixed(1)}</td><td>${r.co.toFixed(1)}</td></tr>`).join("")}</table></div></details></div>`}).join("");
+ let best=-1;O.forEach((o,i)=>{if(!rules(o).some(x=>x[0]=="fail")&&(best<0||C[i].inv>C[best].inv))best=i;});
+ let top=0;C.forEach((c,i)=>{if(c.inv>C[top].inv)top=i;});
+ $("#verdict").innerHTML=(best<0?"No option is within policy limits yet – fix the red items above.":`Best for the inventor among compliant options: <b>${esc(O[best].name)}</b> (${f(C[best].inv)} over 5 years).`)+(best>=0&&top!=best?`<br><span class="note">${esc(O[top].name)} pays the inventor more (${f(C[top].inv)}) but breaks a policy limit.</span>`:"");
+ const sel=$("#tsel");O.forEach((o,i)=>sel.options[i].text=o.name);
+ $("#ts").value=ts(+sel.value);
+}
+document.addEventListener("input",update);document.addEventListener("change",update);
+$("#cp").onclick=()=>{const t=$("#ts");t.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}
+ try{navigator.clipboard&&navigator.clipboard.writeText(t.value);ok=true}catch(e){}
+ $("#cpm").textContent=ok?"Copied.":"Select the text and copy it manually.";};
+update();
+</script></body></html>
